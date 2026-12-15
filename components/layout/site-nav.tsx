@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 const links = [
   { label: "How It Works", href: "#how-it-works" },
@@ -50,13 +49,11 @@ export function SiteNav() {
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle />
           <a href={sectionHref("#download")} className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] px-3 py-2">Free Download</a>
           <Link href="/checkout" className="btn-accent rounded-lg px-5 py-2 text-xs">Get License/Access Key</Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle />
           <button
             type="button"
             className="rounded-lg border border-[var(--border)] p-2"

@@ -1,9 +1,7 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { SiteNav } from "@/components/layout/site-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 describe("site shell", () => {
   it("renders original-style navigation and checkout CTAs", () => {
@@ -30,18 +28,9 @@ describe("site shell", () => {
   });
 });
 
-describe("theme toggle", () => {
-  it("switches between daylight and dark and persists the choice", async () => {
-    document.documentElement.setAttribute("data-theme", "daylight");
-    localStorage.clear();
-    render(<ThemeToggle />);
-
-    await userEvent.click(screen.getByRole("switch", { name: "Switch to dark theme" }));
-    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
-    expect(localStorage.getItem("theme")).toBe("dark");
-
-    await userEvent.click(screen.getByRole("switch", { name: "Switch to daylight theme" }));
-    expect(document.documentElement.getAttribute("data-theme")).toBe("daylight");
-    expect(localStorage.getItem("theme")).toBe("daylight");
+describe("fixed theme", () => {
+  it("renders no theme toggle", () => {
+    render(<SiteNav />);
+    expect(screen.queryByRole("switch")).toBeNull();
   });
 });

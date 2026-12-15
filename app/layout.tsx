@@ -12,12 +12,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: siteConfig.name, description: siteConfig.description },
 };
 
-const themeBootstrap = `(function(){try{var t=localStorage.getItem('theme')==='dark'?'dark':'daylight';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="daylight" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
+    <html lang="en">
       <body className="min-h-full antialiased">
         <SiteNav />
         <main id="main-content" tabIndex={-1}>{children}</main>

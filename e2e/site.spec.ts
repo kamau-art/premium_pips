@@ -15,7 +15,7 @@ test("homepage renders a unique accessible redesign with every core section", as
   expect(results.violations).toEqual([]);
 });
 
-test("checkout, guides, terms, and theme all work in a browser", async ({ page }) => {
+test("checkout, guides, and terms all work in a browser", async ({ page }) => {
   await page.goto("/checkout");
   await expect(page.getByRole("heading", { name: "Choose how to pay" })).toBeVisible();
   await page.goto("/sign-in-guide");
@@ -27,12 +27,7 @@ test("checkout, guides, terms, and theme all work in a browser", async ({ page }
   await expect(page.locator("#privacy")).toBeVisible();
 
   await page.goto("/");
-  const theme = page.getByRole("switch").first();
-  await expect.poll(async () => theme.evaluate((element) => Object.keys(element).some((key) => key.startsWith("__reactProps")))).toBe(true);
-  const initial = await theme.getAttribute("aria-checked");
-  await theme.focus();
-  await theme.press("Enter");
-  expect(await theme.getAttribute("aria-checked")).not.toBe(initial);
+  await expect(page.getByRole("switch")).toHaveCount(0);
 });
 
 test("mobile homepage and checkout have no horizontal overflow", async ({ page }) => {
