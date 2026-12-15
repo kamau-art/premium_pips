@@ -75,7 +75,7 @@ export default function AdminPage() {
       <label htmlFor="admin-token" className="mt-8 block text-sm font-bold">Admin token</label>
       <input id="admin-token" type="password" value={token} onChange={(event) => setToken(event.target.value)} className="mt-2 w-full max-w-xl rounded-xl border border-[var(--border-strong)] bg-[var(--surface-base)] px-4 py-3" />
       <button type="button" onClick={loadOrders} className="btn-accent mt-4 rounded-xl px-5 py-3">Load orders</button>
-      {error && <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-sm text-red-400">{error}</p>}
       {issuedKey && <div className="panel mt-6 p-5"><p className="text-sm font-bold">Key generated. Copy it now; it will not be shown again.</p><p className="mt-3 break-all font-mono">{issuedKey}</p></div>}
 
       <div className="mt-10 space-y-4">
